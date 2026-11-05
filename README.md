@@ -5,6 +5,7 @@ refuses unknown builds. Supported builds:
 
 | build | sha256 (original) | sha256 (patched, default flags) |
 |-------|-------------------|---------------------------------|
+| 2026-11-03 beta | `f0a1279fa4e66528ba474fbb71e0bf5857f286e27a815546a6b2c1fb87e6ed70` | `eb801b85f9671151c231493b30e55d7475abdeef9144bfe0b7e70a979d87039a` |
 | 2026-10-17 | `21d29dfada45fe76f7e2bfee61a4a3fa788cc95820ef2a0fea55d7a0721be52d` | `864699a0bdd873cca5602a466729e8ad636643a51584c8c90a5f851765895db2` |
 | 2026-09-16 | `eb6545c837f9d8bc780499a08e201636a1155bad58ea5206daa02830e85b1e36` | `ab715c8ca489a1af194a17f88868827ddcbc751fadd0b56711d0318068de1425` |
 | 2026-09-13 | `5e477db767d07d9071317e2df124acecbee151329a5400d3ecdac5d4eb849c9a` | `de7c773aed0f04115314ca6907ac73e337ff6150eeabcb33ad2da41b4b793f56` |
@@ -32,13 +33,13 @@ Driver-side universe (`config/lighthouse/lighthousedb.json`) is mutated at runti
 
 Bytes are identical in both builds; only offsets differ.
 
-| id | effect | original | patched | 2026-09-16 / 2026-10-17 offset / VA | 2026-09-13 offset / VA |
-|----|--------|----------|---------|------------------------|------------------------|
-| P2 | skip the "both bases global" refinement branch; new bases still learn | `f3 0f 10 6e 20` | `e9 95 04 00 00` (`jmp` to epilogue) | 0x5c5ea / 0x18005d1ea → 0x18005d684 | 0x5c72a / 0x18005d32a → 0x18005d7c4 |
-| P3a | SetTilt no longer stores recomputed pitch/roll into universe | `f2 0f 11 46 38` | `90 x5` | 0x62743 / 0x180063343 | 0x62883 / 0x180063483 |
-| P3b | SetTilt no longer stores recomputed score | `89 46 40` | `90 x3` | 0x6274b / 0x18006334b | 0x6288b / 0x18006348b |
-| P4 (`--no-save`) | `CLighthouseDB::Save` becomes a no-op | `48 89 5c 24 10` | `c3 90 90 90 90` | 0x62e70 / 0x180063a70 | 0x62fb0 / 0x180063bb0 |
-| P1 (`--no-tiltobs`) | never blend HMD tilt observations into a base | `48 89 5c 24 18` | `c3 90 90 90 90` | 0x5d280 / 0x18005de80 | 0x5d3c0 / 0x18005dfc0 |
+| id | effect | original | patched | 2026-11-03 beta offset / VA | 2026-09-16 / 2026-10-17 offset / VA | 2026-09-13 offset / VA |
+|----|--------|----------|---------|------------------------|------------------------|------------------------|
+| P2 | skip the "both bases global" refinement branch; new bases still learn | `f3 0f 10 6e 20` | `e9 95 04 00 00` (`jmp` to epilogue) | 0x5c61a / 0x18005d21a → 0x18005d6b4 | 0x5c5ea / 0x18005d1ea → 0x18005d684 | 0x5c72a / 0x18005d32a → 0x18005d7c4 |
+| P3a | SetTilt no longer stores recomputed pitch/roll into universe | `f2 0f 11 46 38` | `90 x5` | 0x62773 / 0x180063373 | 0x62743 / 0x180063343 | 0x62883 / 0x180063483 |
+| P3b | SetTilt no longer stores recomputed score | `89 46 40` | `90 x3` | 0x6277b / 0x18006337b | 0x6274b / 0x18006334b | 0x6288b / 0x18006348b |
+| P4 (`--no-save`) | `CLighthouseDB::Save` becomes a no-op | `48 89 5c 24 10` | `c3 90 90 90 90` | 0x62ea0 / 0x180063aa0 | 0x62e70 / 0x180063a70 | 0x62fb0 / 0x180063bb0 |
+| P1 (`--no-tiltobs`) | never blend HMD tilt observations into a base | `48 89 5c 24 18` | `c3 90 90 90 90` | 0x5d2b0 / 0x18005deb0 | 0x5d280 / 0x18005de80 | 0x5d3c0 / 0x18005dfc0 |
 
 P3 keeps the "new universe" path intact: if the JSON tilt score is still the default (39.478),
 SetTilt falls through to `SetOrigin` and the second, unpatched store initialises the tilt.
