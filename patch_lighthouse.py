@@ -32,6 +32,17 @@ DEFAULT_IDS = ["P2", "P3a", "P3b"]
 # patches: id -> (file_offset, original_hex, patched_hex)
 BUILDS = [
     {
+        "label": "driver_lighthouse.dll, beta build shipped 2026-11-07 (driver_lighthouse_20261107_beta.dll)",
+        "sha256": "e6d165e845fb89767c4381e0093d11fe18c395d9af7188d71f5b067505474049",
+        "patches": {   # .text is byte-identical to the 2026-11-03 beta; only headers/version/signature differ
+            "P2":  (0x5c61a, "f30f106e20", "e995040000"),  # VA 0x18005d21a -> jmp 0x18005d6b4
+            "P3a": (0x62773, "f20f114638", "9090909090"),  # VA 0x180063373
+            "P3b": (0x6277b, "894640",     "909090"),      # VA 0x18006337b
+            "P4":  (0x62ea0, "48895c2410", "c390909090"),  # VA 0x180063aa0
+            "P1":  (0x5d2b0, "48895c2418", "c390909090"),  # VA 0x18005deb0
+        },
+    },
+    {
         "label": "driver_lighthouse.dll, beta build shipped 2026-11-03 (driver_lighthouse_20261103_beta.dll)",
         "sha256": "f0a1279fa4e66528ba474fbb71e0bf5857f286e27a815546a6b2c1fb87e6ed70",
         "patches": {   # same bytes as 2026-10-17, every site +0x30
