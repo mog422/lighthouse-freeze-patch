@@ -5,6 +5,7 @@ refuses unknown builds. Supported builds:
 
 | build | sha256 (original) | sha256 (patched, default flags) |
 |-------|-------------------|---------------------------------|
+| 2026-11-20 beta | `e3c870eb8b4e5d347c94305ac75e9abe7a8d4b30924337888e3e71d6fa0092c0` | `a3ee2eb87e90507a9f79d517ae426c53db5728b01b17bfa3de480530a256e68f` |
 | 2026-11-14 beta | `8d5c96877dc142b48f40f34ff8ad264e82c3576433df23933be4fc496a682a50` | `fb30ed202a13bd1519d3f65b452dc42db7f374189f55abae1bb184825e0696c8` |
 | 2026-11-07 beta | `e6d165e845fb89767c4381e0093d11fe18c395d9af7188d71f5b067505474049` | `4ea2155e93937e00db9c7b68b473f4eb25e49b4c84536460477b06b0cc28fa18` |
 | 2026-11-03 beta | `f0a1279fa4e66528ba474fbb71e0bf5857f286e27a815546a6b2c1fb87e6ed70` | `eb801b85f9671151c231493b30e55d7475abdeef9144bfe0b7e70a979d87039a` |
@@ -35,7 +36,7 @@ Driver-side universe (`config/lighthouse/lighthousedb.json`) is mutated at runti
 
 Bytes are identical in all builds; only offsets differ.
 
-| id | effect | original | patched | 2026-11-14 beta offset / VA | 2026-11-03 / 2026-11-07 beta offset / VA | 2026-09-16 / 2026-10-17 offset / VA | 2026-09-13 offset / VA |
+| id | effect | original | patched | 2026-11-14 / 2026-11-20 beta offset / VA | 2026-11-03 / 2026-11-07 beta offset / VA | 2026-09-16 / 2026-10-17 offset / VA | 2026-09-13 offset / VA |
 |----|--------|----------|---------|------------------------|------------------------|------------------------|------------------------|
 | P2 | skip the "both bases global" refinement branch; new bases still learn | `f3 0f 10 6e 20` | `e9 95 04 00 00` (`jmp` to epilogue) | 0x5c28a / 0x18005ce8a → 0x18005d324 | 0x5c61a / 0x18005d21a → 0x18005d6b4 | 0x5c5ea / 0x18005d1ea → 0x18005d684 | 0x5c72a / 0x18005d32a → 0x18005d7c4 |
 | P3a | SetTilt no longer stores recomputed pitch/roll into universe | `f2 0f 11 46 38` | `90 x5` | 0x623e3 / 0x180062fe3 | 0x62773 / 0x180063373 | 0x62743 / 0x180063343 | 0x62883 / 0x180063483 |
