@@ -32,6 +32,17 @@ DEFAULT_IDS = ["P2", "P3a", "P3b"]
 # patches: id -> (file_offset, original_hex, patched_hex)
 BUILDS = [
     {
+        "label": "driver_lighthouse.dll, build shipped 2026-12-01 (driver_lighthouse_20261201.dll)",
+        "sha256": "0315f4027003ccde53c10e8f72871e800af52cc8c42cd27c0fa27a8635730937",
+        "patches": {   # identical layout to the 2026-11-14 / 2026-11-20 betas (.rdata reordered, version 2.19.6)
+            "P2":  (0x5c28a, "f30f106e20", "e995040000"),  # VA 0x18005ce8a -> jmp 0x18005d324
+            "P3a": (0x623e3, "f20f114638", "9090909090"),  # VA 0x180062fe3
+            "P3b": (0x623eb, "894640",     "909090"),      # VA 0x180062feb
+            "P4":  (0x62b10, "48895c2410", "c390909090"),  # VA 0x180063710
+            "P1":  (0x5cf20, "48895c2418", "c390909090"),  # VA 0x18005db20
+        },
+    },
+    {
         "label": "driver_lighthouse.dll, beta build shipped 2026-11-20 (driver_lighthouse_20261120_beta.dll)",
         "sha256": "e3c870eb8b4e5d347c94305ac75e9abe7a8d4b30924337888e3e71d6fa0092c0",
         "patches": {   # identical layout to the 2026-11-14 beta (.rdata reordered, one vtable slot moved)
